@@ -5703,9 +5703,26 @@ var цене = [
 
 var удаљеност;
 
-const форматер = new Intl.NumberFormat('sr-RS', {
+var форматер = new Intl.NumberFormat('sr-RS', {
   maximumFractionDigits: 0,
 });
+
+function иницијализујТему() {
+  поставиТему();
+
+  window
+    .matchMedia('(prefers-color-scheme: dark)')
+    .addEventListener('change', () => {
+      поставиТему();
+    });
+}
+
+function поставиТему() {
+  var корен = document.documentElement;
+
+  var јеТамна = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  корен.setAttribute('data-theme', јеТамна ? 'dark' : 'light');
+}
 
 function промени() {
   var в1 = document.getElementById('ца').value;
@@ -5715,10 +5732,15 @@ function промени() {
   удаљеност = 'непознато';
 
   if (в1 != в2) {
-    цена = цене[в1][в2];
-    удаљеност = удаљености[в1]
-      ? удаљености[в1][в2] || 'непознато'
-      : 'непознато';
+    if (цене !== undefined && цене[в1] && цене[в1][в2]) {
+      цена = цене[в1][в2];
+    }
+
+    if (удаљености !== undefined && удаљености[в1]) {
+      удаљеност = удаљености[в1][в2] || 'непознато';
+    } else {
+      удаљеност = 'непознато';
+    }
   }
 
   document.getElementById('цена').textContent = форматер.format(цена) + ' дин.';
@@ -5739,7 +5761,8 @@ function замени() {
 }
 
 function израчунајВреме() {
-  var брзина = document.getElementById('брзина').value;
+  var брзинаЕлемент = document.getElementById('брзина');
+  var брзина = брзинаЕлемент ? брзинаЕлемент.value : 0;
 
   if (Number.isNaN(+удаљеност) || Number.isNaN(+брзина) || +брзина <= 0) {
     document.getElementById('време').textContent = 'непознато';
@@ -5788,4 +5811,7 @@ function бројРечи(број) {
   return 0;
 }
 
-window.onload = промени;
+window.onload = function () {
+  иницијализујТему();
+  промени();
+};

@@ -89,41 +89,151 @@ select {
 
 /****************** End of reset ******************/
 
+:root {
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --card-bg: #ffffff;
+  --primary: #2c3e50;
+  --primary-hover: #34495e;
+  --border-color: #ced4da;
+  --highlight-bg: #e9ecef;
+  --accent: #3b82f6;
+  --text-inverse: #ffffff;
+  --shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --primary: #4a90e2; /* Softer blue for dark mode */
+  --primary-hover: #357abd;
+  --border-color: #333333;
+  --highlight-bg: #2d2d2d;
+  --accent: #60a5fa;
+  --text-inverse: #ffffff;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
 body {
-  padding: 2em;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+  line-height: 1.5;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
 }
 
 details {
+  max-width: 800px;
+  margin: 2em auto;
   text-align: center;
-  margin-bottom: 1.5em;
+  padding: 0 1em;
 }
 
 summary {
   cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 0.5em;
+  color: var(--primary);
 }
 
-details > p {
-  padding: 0 4em;
-}
-
-ul {
-  text-align: center;
-  list-style-position: inside;
+details p,
+details ul {
+  color: var(--text-color);
+  opacity: 0.9;
+  text-align: left;
+  max-width: 600px;
+  margin: 0.5em auto;
 }
 
 #напомена {
   display: inline-block;
-  padding: 0.5em;
-  border: 1px solid #2c3e50;
-  margin-bottom: 1em;
+  padding: 0.5em 1em;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  border-radius: 6px;
+  margin-top: 1em;
+  text-align: center;
 }
 
 #бирач {
   display: flex;
   justify-content: center;
-  max-width: 800px;
+  align-items: flex-end; /* Align bottom to match button */
+  max-width: 900px;
   margin: 0 auto;
-  align-items: flex-end;
+  gap: 1em;
+  padding: 0 1em;
+}
+
+.унос-група {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Prevents flex item from overflowing */
+}
+
+.унос-група label {
+  margin-bottom: 0.5em;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Custom Select Styling */
+.селект-омот {
+  position: relative;
+  width: 100%;
+}
+
+.селект {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding: 0.75em 2.5em 0.75em 1em;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.селект:hover {
+  border-color: var(--primary);
+}
+
+.селект:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Custom Arrow for Select */
+.селект-омот::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 1em;
+  transform: translateY(-50%);
+  width: 0.8em;
+  height: 0.5em;
+  background-color: var(--text-color);
+  clip-path: polygon(100% 0%, 0 0%, 50% 100%);
+  pointer-events: none;
+  opacity: 0.6;
 }
 
 #замена {
@@ -131,71 +241,157 @@ ul {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  background-color: #2c3e50;
-  margin: 0 1em;
-  border: 0;
-  width: 3em;
-  height: 3em;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 10px;
+  width: 3.5em;
+  height: 3.5em;
+  flex-shrink: 0;
+  transition: transform 0.2s, background-color 0.2s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.селект {
-  cursor: pointer;
-  background: #2c3e50;
-  color: #fff;
-  height: 3em;
-  line-height: 3;
-  border-radius: 0.25em;
-  padding: 0 0.5em;
+#замена:hover {
+  background-color: var(--primary-hover);
 }
 
-#резултат {
+/* Results Table */
+.контејнер-табеле {
+  max-width: 900px; /* Match #бирач width */
   margin: 2em auto;
-  text-align: center;
-  font-size: 1.2em;
+  padding: 0 1em;
 }
 
 table {
-  border: none;
+  width: 100%;
   border-collapse: collapse;
+  margin: 0 auto;
 }
 
-table td,
-table th {
-  border-left: 1px solid #2c3e50;
-  padding-left: 2em;
-}
-
-table td:first-child,
-table th:first-child {
-  border-left: none;
-  padding-right: 1em;
-}
-
-table td:last-child,
-table th:last-child {
-  padding-left: 1em;
-}
-
-#времена {
-  font-size: 1.125em;
+table th,
+table td {
+  width: 50%; /* Force equal width to center the border */
+  padding: 0.5em 1em;
   text-align: center;
 }
 
+/* The vertical border */
+table th:first-child,
+table td:first-child {
+  border-right: 2px solid var(--border-color); /* Right border on first cell */
+  text-align: right; /* Align text towards the center line */
+  padding-right: 32px;
+}
+
+table th:last-child,
+table td:last-child {
+  border-left: none; /* Reset original CSS */
+  text-align: left; /* Align text away from center line */
+  padding-left: 32px;
+}
+
+table th {
+  color: var(--text-color);
+  opacity: 0.7;
+  font-weight: normal;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+}
+
+#резултат tbody td {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+/* Time Section */
+#времена {
+  max-width: 400px;
+  margin: 0 auto 3em;
+  background: var(--card-bg);
+  padding: 1.5em;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.подешавање-брзине {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+
+.унос-са-јединицом {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#брзина {
+  padding: 0.5em;
+  padding-right: 3.5em; /* Space for unit */
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  width: 120px;
+  text-align: center;
+}
+
+.јединица {
+  position: absolute;
+  right: 0.5em;
+  color: var(--text-color);
+  opacity: 0.7;
+  font-size: 0.9em;
+  pointer-events: none;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-color);
+  margin: 1em 0;
+}
+
+.резултат-време p {
+  margin-bottom: 0.2em;
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.резултат-време b {
+  font-size: 1.2em;
+  color: var(--primary);
+}
+
+/* Mobile Responsiveness */
 @media only screen and (max-width: 600px) {
-  body {
-    padding: 2em 1em;
-  }
-  ul {
-    padding: 0;
-  }
-  details > p {
-    padding: 0 1em;
-  }
   #бирач {
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
   }
+
   #замена {
-    margin: 1em;
+    margin: 0.5em auto;
+    transform: rotate(90deg); /* Rotate arrow to point up/down */
+  }
+
+  table th:first-child,
+  table td:first-child {
+    padding-right: 1em;
+  }
+
+  table th:last-child,
+  table td:last-child {
+    padding-left: 1em;
+  }
+
+  #резултат tbody td {
+    font-size: 1.2em;
   }
 }
