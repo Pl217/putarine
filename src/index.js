@@ -2,6 +2,10 @@ var цене = [["0.00","110.00","180.00","290.00","350.00","420.00","510.00","6
 
 var удаљеност;
 
+const форматер = new Intl.NumberFormat('sr-RS', {
+  maximumFractionDigits: 0,
+});
+
 function промени() {
   var в1 = document.getElementById('ца').value;
   var в2 = document.getElementById('цб').value;
@@ -16,7 +20,7 @@ function промени() {
       : 'непознато';
   }
 
-  document.getElementById('цена').textContent = цена;
+  document.getElementById('цена').textContent = форматер.format(цена) + ' дин.';
   document.getElementById('удаљеност').textContent = удаљеност + ' км';
 
   израчунајВреме();
