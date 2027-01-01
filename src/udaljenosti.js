@@ -43,7 +43,7 @@ var IDMap = {
   Pojate: 25,
   Požarevac: 17,
   Predejane: 35,
-  Preljina: 49,
+  'Preljina jug': 49,
   Preševo: 40,
   Ražanj: 26,
   Ruma: 46,
